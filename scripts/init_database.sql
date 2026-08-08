@@ -14,19 +14,19 @@ WARNING:
 USE master;
 GO
 
--- Drop and recreate the 'DataWarehouse' database if existing
-IF EXISTS(SELECT 1 FROM sys.databases WHERE name = 'DataWarehouse')
+-- Drop and recreate the 'SQL_Test_Project' database if existing
+IF EXISTS(SELECT 1 FROM sys.databases WHERE name = 'SQL_Test_Project')
 BEGIN
-	ALTER DATABASE DataWarehouse SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
-	DROP DATABASE DataWarehouse;
+	ALTER DATABASE SQL_Test_Project SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
+	DROP DATABASE SQL_Test_Project;
 END;
 GO
 
 -- Create the 'DataWarehouse' database
-CREATE DATABASE DataWarehouse;
+CREATE DATABASE SQL_Test_Project;
 GO
 
-USE DataWarehouse
+USE SQL_Test_Project
 GO 
 
 --Create Schemas 
