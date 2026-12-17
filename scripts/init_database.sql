@@ -74,16 +74,8 @@ category NVARCHAR(50),
 sub_category NVARCHAR(50),
 rbcp FLOAT,
 margin FLOAT
-);
-
-
-
-
-
-
-
-
-
+); 
+GO
 
 
 
