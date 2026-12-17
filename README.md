@@ -1,6 +1,7 @@
 # sql-data-warehouse-project
-Building a modern data warehouse with SQL Server, based on Data with Baraa...
+Building a modern data warehouse with SQL Server, with bronze, silver and gold layer...
 This project is for me the start to learn about SQL and Data Warehouse.
+Supported by Baraa and Claude :-)
 
 ---
 
