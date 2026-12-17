@@ -15,6 +15,51 @@ WARNING:
 
 
 USE SQL_Test_Project;
+USE SQL_Test_Project;
+
+IF OBJECT_ID ('bronze.crm_customer' , 'U') IS NOT NULL --checks if the table already exists. If yes, the existing table will be dropped.
+	DROP TABLE bronze.crm_customer;
+CREATE TABLE bronze.crm_customer( --new table will be created
+cust_id INT,
+last_name NVARCHAR(50), 
+first_name NVARCHAR(50), 
+zip_code INT, 
+gndr NVARCHAR(1)
+);
+
+IF OBJECT_ID ('bronze.crm_sales' , 'U') IS NOT NULL --checks if the table already exists. If yes, the existing table will be dropped.
+	DROP TABLE bronze.crm_sales;
+CREATE TABLE bronze.crm_sales(
+order_id NVARCHAR(50),
+order_date NVARCHAR(50),
+cust_id NVARCHAR(50),
+order_status NVARCHAR(50),
+invoice_status NVARCHAR(50)
+);
+
+IF OBJECT_ID ('bronze.crm_sales_details' , 'U') IS NOT NULL --checks if the table already exists. If yes, the existing table will be dropped.
+	DROP TABLE bronze.crm_sales_details;
+CREATE TABLE bronze.crm_sales_details(
+order_id INT,
+prod_id INT,
+units INT,
+sales_price FLOAT,
+sales_rebate FLOAT
+);
+
+IF OBJECT_ID ('bronze.erp_products' , 'U') IS NOT NULL --checks if the table already exists. If yes, the existing table will be dropped.
+	DROP TABLE bronze.erp_products;
+CREATE TABLE bronze.erp_products(
+prod_id INT,
+prod_descr NVARCHAR(50),
+category NVARCHAR(50),
+sub_category NVARCHAR(50),
+rbcp FLOAT,
+margin FLOAT
+); 
+GO
+
+
 CREATE OR ALTER PROCEDURE bronze.load_bronze AS
 BEGIN
 	DECLARE @start_time DATETIME, @end_time DATETIME, @batch_start_time DATETIME, @batch_end_time DATETIME;
@@ -125,3 +170,4 @@ SELECT TOP 10 * FROM bronze.crm_customer ;
 SELECT TOP 10 * FROM bronze.crm_sales ;
 SELECT TOP 10 * FROM bronze.crm_sales_details ;
 SELECT TOP 10 * FROM bronze.erp_products ;
+
