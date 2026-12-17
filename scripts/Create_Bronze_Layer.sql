@@ -1,3 +1,20 @@
+/*
+========================================
+Create Bronze Layer
+========================================
+Script Purpose:
+	This script creates the bronze layer based on 4 CSV files called crm_customer, crm_sales, crm_sales_details, epr_products. 
+	After checking if it already exists.
+	If the tables exists, it is dropped and recreated. 
+	After creating the tables, data from CSV files will be loaded into each table. 
+
+WARNING:
+	Running the script will drop the entire 'DataWarehouse' database if it exists. 
+	All data in the database will be permanently deleted. Proceed with caution and ensure you have proper backups before running this script
+*/
+
+
+
 CREATE OR ALTER PROCEDURE bronze.load_bronze AS
 BEGIN
 	DECLARE @start_time DATETIME, @end_time DATETIME, @batch_start_time DATETIME, @batch_end_time DATETIME;
