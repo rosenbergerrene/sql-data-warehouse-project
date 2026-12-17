@@ -116,9 +116,10 @@ BEGIN
 		PRINT '=================';
 	END CATCH
 END; 
-
+GO
 
 EXEC bronze.load_bronze;
+GO
 
 SELECT TOP 10 * FROM bronze.crm_customer ;
 SELECT TOP 10 * FROM bronze.crm_sales ;
