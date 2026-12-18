@@ -131,6 +131,7 @@ BEGIN
 		WITH (
 			FIRSTROW = 2, --important information for sql to be aware that the data itself begins in the second row
 			FIELDTERMINATOR = '@', --important information for sql to know how to split the data in the csv file
+			CODEPAGE = '1252',
 			TABLOCK -- the whole table is locked during the upload
 		);
 		SET @end_time = GETDATE();
